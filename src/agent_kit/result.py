@@ -18,6 +18,8 @@ from claude_agent_sdk import (
 
 @dataclass
 class ToolCall:
+    """One tool call in a run, joined with its result."""
+
     id: str
     name: str
     input: dict[str, Any]

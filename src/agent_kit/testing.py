@@ -44,10 +44,12 @@ _ids = itertools.count(1)
 
 # -- message builders --------------------------------------------------------
 def say(text: str, *, model: str = TEST_MODEL) -> AssistantMessage:
+    """An assistant text message."""
     return AssistantMessage(content=[TextBlock(text=text)], model=model)
 
 
 def tool_use(name: str, input: dict[str, Any] | None = None, *, id: str | None = None) -> AssistantMessage:
+    """An assistant message that calls one tool."""
     return AssistantMessage(
         content=[ToolUseBlock(id=id or f"toolu_{next(_ids)}", name=name, input=input or {})],
         model=TEST_MODEL,
@@ -55,6 +57,7 @@ def tool_use(name: str, input: dict[str, Any] | None = None, *, id: str | None =
 
 
 def tool_result(tool_use_id: str, content: Any = "ok", *, is_error: bool = False) -> UserMessage:
+    """The result of the tool call with ``tool_use_id``."""
     return UserMessage(content=[ToolResultBlock(tool_use_id=tool_use_id, content=content, is_error=is_error)])
 
 
@@ -68,6 +71,7 @@ def final(
     is_error: bool = False,
     session_id: str = "test-session",
 ) -> ResultMessage:
+    """The closing ``ResultMessage`` of a run."""
     return ResultMessage(
         subtype="error_during_execution" if is_error else "success",
         duration_ms=10,
@@ -111,6 +115,7 @@ async def run_hooks(
 
 
 def denial(outputs: list[dict[str, Any]]) -> str | None:
+    """The reason if any hook output denies or blocks the call, else None."""
     for out in outputs:
         spec = out.get("hookSpecificOutput") or {}
         if spec.get("permissionDecision") == "deny":
@@ -121,6 +126,7 @@ def denial(outputs: list[dict[str, Any]]) -> str | None:
 
 
 def additional_context(outputs: list[dict[str, Any]]) -> str:
+    """All ``additionalContext`` text from hook outputs, joined."""
     return "\n".join(
         (o.get("hookSpecificOutput") or {}).get("additionalContext", "") for o in outputs
     ).strip()
@@ -132,6 +138,8 @@ Script = list[Message] | Callable[[str], list[Message]]
 
 @dataclass
 class RunnerCall:
+    """What ``ScriptedRunner`` saw for one run."""
+
     prompt: str
     options: ClaudeAgentOptions
     injected_context: str = ""

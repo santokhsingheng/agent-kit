@@ -54,6 +54,12 @@ def _sdk_query(*, prompt: str, options: ClaudeAgentOptions) -> AsyncIterator[Mes
 
 @dataclass
 class AgentSpec:
+    """What an agent is: instructions, tools, output shape, memory and hooks.
+
+    Every field except ``name`` and ``instructions`` has a locked-down default.
+    See the Building agents guide for a description of each field.
+    """
+
     name: str
     instructions: str | ContextBuilder
     description: str = ""
@@ -77,6 +83,16 @@ class AgentSpec:
 
 
 class Agent:
+    """Runs an ``AgentSpec`` with an ``AgentConfig`` on the Claude Agent SDK.
+
+    Args:
+        spec: What the agent is.
+        config: Where it runs. Defaults to ``AgentConfig.from_env()``.
+        runner: Replaces ``claude_agent_sdk.query``; tests pass a ``ScriptedRunner``.
+        client_factory: Builds the client for ``session()``; tests pass ``FakeClient.factory(...)``.
+        tracer: An OpenTelemetry tracer. Defaults to the global provider's.
+    """
+
     def __init__(
         self,
         spec: AgentSpec,
@@ -124,6 +140,7 @@ class Agent:
         extra_hooks: HookMap | None = None,
         resume: str | None = None,
     ) -> ClaudeAgentOptions:
+        """The exact ``ClaudeAgentOptions`` the SDK receives for a run."""
         s, c = self.spec, self.config
         ctx = self._context()
         base_prompt = s.instructions if isinstance(s.instructions, str) else ctx.system_prompt()
@@ -217,12 +234,19 @@ class Agent:
 
 
 class AgentSession:
+    """A multi-turn conversation, opened with ``Agent.session()``.
+
+    Each ``send()`` is one turn with its own trace span. ``history`` holds
+    every turn's result.
+    """
+
     def __init__(self, client: Any, tracer: RunTracer) -> None:
         self._client = client
         self._tracer = tracer
         self.history: list[AgentResult] = []
 
     async def send(self, prompt: str) -> AgentResult:
+        """Send one user turn and wait for the agent's full response."""
         self._tracer.start(prompt)
         messages: list[Message] = []
         try:

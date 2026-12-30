@@ -37,6 +37,8 @@ _PROVIDER_MODEL_PREFIX = {
 
 
 class Provider(str, Enum):
+    """Where Claude runs. Each value selects the harness's provider variables."""
+
     ANTHROPIC = "anthropic"
     BEDROCK = "bedrock"
     VERTEX = "vertex"

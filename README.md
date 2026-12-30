@@ -8,6 +8,15 @@ pytest billing_assistant            # offline, no model calls
 agent-kit eval billing_assistant.agent:build_agent --cases billing_assistant/evals/cases.jsonl
 ```
 
+## Documentation
+
+The full docs live in [`docs/`](docs/index.md): getting started, a guide per pattern, the example walkthrough, and CLI, eval-format, environment and API reference. Preview them locally:
+
+```bash
+.venv/bin/pip install -e ".[docs]"
+.venv/bin/mkdocs serve        # http://127.0.0.1:8000
+```
+
 ## Setup
 
 ```bash

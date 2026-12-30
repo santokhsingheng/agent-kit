@@ -34,6 +34,8 @@ from .tools import Toolset, error_result, json_result, text_result, tool
 
 @dataclass
 class MemoryRecord:
+    """One saved memory."""
+
     id: str
     namespace: str
     text: str
@@ -43,6 +45,9 @@ class MemoryRecord:
 
 @runtime_checkable
 class MemoryStore(Protocol):
+    """Interface for memory backends. Implement these four methods to plug in
+    a database or vector store."""
+
     async def save(self, namespace: str, text: str, tags: list[str] | None = None) -> MemoryRecord: ...
     async def search(self, namespace: str, query: str, limit: int = 5) -> list[MemoryRecord]: ...
     async def list(self, namespace: str, limit: int = 50) -> list[MemoryRecord]: ...
@@ -75,6 +80,8 @@ def rank(records: list[MemoryRecord], query: str, limit: int) -> list[MemoryReco
 
 
 class InMemoryMemoryStore:
+    """Process-local memory for tests and prototypes."""
+
     def __init__(self) -> None:
         self._data: dict[str, list[MemoryRecord]] = {}
 
@@ -150,6 +157,7 @@ class FileMemoryStore:
 
 
 def memory_toolset(store: MemoryStore, namespace: str, server: str = "memory") -> Toolset:
+    """The ``remember``, ``recall`` and ``forget`` tools over one namespace."""
     @tool(
         "remember",
         "Save a durable fact, preference or decision for future conversations. "
