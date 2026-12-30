@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-kit"
+version = "0.1.0"
+description = "Shared building blocks for Claude Agent SDK agents: config, context, memory, observability, evals, testing."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "claude-agent-sdk>=0.2.205,<0.3",
+    "pydantic>=2.7",
+    "opentelemetry-api>=1.30",
+]
+
+[project.optional-dependencies]
+otel = [
+    "opentelemetry-sdk>=1.30",
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
+]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "opentelemetry-sdk>=1.30",
+]
+
+[project.scripts]
+agent-kit = "agent_kit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_kit"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests", "examples"]
+pythonpath = ["src", "."]
+markers = [
+    "live: calls the real model; skipped unless AGENT_KIT_LIVE=1",
+]

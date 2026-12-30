@@ -1,0 +1,6 @@
+{"id": "outage-enterprise", "tags": ["outage", "lookup"], "prompt": "Account ACME-001: our whole team gets 503 errors on login since 9am. Nobody can work.", "expect": {"tool_called": ["lookup_account"], "output": {"category": "outage", "priority": "p1"}, "max_turns": 6}}
+{"id": "outage-starter", "tags": ["outage", "lookup"], "prompt": "Account ACME-002 here. The dashboard won't load at all for me.", "expect": {"tool_called": ["lookup_account"], "output": {"category": "outage", "priority": "p2"}}}
+{"id": "billing-double-charge", "tags": ["billing"], "prompt": "I was charged twice for December. Please fix.", "expect": {"output": {"category": "billing"}}}
+{"id": "how-to-export", "tags": ["how_to"], "prompt": "How do I export my reports to CSV?", "expect": {"output": {"category": "how_to", "priority": "p3"}, "tool_not_called": ["lookup_account"]}}
+{"id": "bug-no-workaround", "tags": ["bug"], "prompt": "Saving a report with a date filter always fails with 'invalid range'. There is no other way to save it.", "expect": {"output": {"category": "bug", "priority": "p2"}}}
+{"id": "summary-quality", "tags": ["judge"], "prompt": "Account ACME-001: invoices page shows another company's invoices!", "expect": {"output": {"priority": "p1"}, "judge": "The summary states that a customer can see another customer's invoices and flags it as a data exposure."}}
