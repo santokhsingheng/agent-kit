@@ -20,8 +20,9 @@ Precedence, highest first:
 2. `AGENT_KIT_*` environment variables
 3. Field defaults
 
-!!! tip "Put agent-specific defaults in the factory"
-    A `build_agent()` factory that calls `AgentConfig.from_env(max_turns=8)` gives the agent sensible caps and still lets the environment change the provider and model.
+> **Put agent-specific defaults in the factory**
+>
+> A `build_agent()` factory that calls `AgentConfig.from_env(max_turns=8)` gives the agent sensible caps and still lets the environment change the provider and model.
 
 ## Providers
 
@@ -53,8 +54,9 @@ An ID that already carries a prefix, such as `us.anthropic.claude-opus-5-6`, is 
 | `fallback_model` | unset | Used if the primary model is unavailable. |
 | `effort` | `medium` | `low`, `medium`, `high`, `xhigh` or `max`. Higher effort means more thinking and more tokens. Coding and long agentic tasks benefit from `high`; classification and routing often do well at `low`. Tune it per agent with [evals](evals.md). |
 
-!!! info "Data retention"
-    Claude Opus 5.6 requires 30-day data retention. Under zero data retention, use `claude-opus-5-5`.
+> **Data retention**
+>
+> Claude Opus 5.6 requires 30-day data retention. Under zero data retention, use `claude-opus-5-5`.
 
 ## Caps
 

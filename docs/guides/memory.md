@@ -18,13 +18,8 @@ spec = AgentSpec(
 
 That one field gives the agent two things:
 
-**Memory tools**
-
-: `remember`, `recall` and `forget`, served as `mcp__memory__*` and pre-approved. The model decides what's worth keeping.
-
-**Automatic recall**
-
-: Before each turn, the store is searched with the user's message and the best matches are attached as a `<relevant_memories>` section. The model sees them without having to ask.
+- **Memory tools:** `remember`, `recall` and `forget`, served as `mcp__memory__*` and pre-approved. The model decides what's worth keeping.
+- **Automatic recall:** before each turn, the store is searched with the user's message and the best matches are attached as a `<relevant_memories>` section. The model sees them without having to ask.
 
 ```mermaid
 sequenceDiagram
@@ -50,8 +45,9 @@ Every record belongs to a namespace, and searches never cross namespaces. Choose
 | `f"release-notes:{team_id}"` | One team |
 | `f"assistant:{user_id}"` | One user, across their sessions |
 
-!!! danger "No customer data, PII or secrets in memory"
-    Memories are replayed into prompts. The `remember` tool tells the model not to save secrets or personal data, but it's an instruction, not a filter. Choose namespaces and stores accordingly, and use a store with retention controls in production.
+> **No customer data, PII or secrets in memory**
+>
+> Memories are replayed into prompts. The `remember` tool tells the model not to save secrets or personal data, but it's an instruction, not a filter. Choose namespaces and stores accordingly, and use a store with retention controls in production.
 
 ## Stores
 

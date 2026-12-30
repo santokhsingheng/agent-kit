@@ -61,5 +61,4 @@ The command imports `TARGET` with the current directory on `sys.path`, so run it
 | `1` | The pass rate is below `--min-pass-rate` |
 | `2` | Invalid arguments |
 
-!!! warning
-    Each case × trial is a billed model run. The command prints the run count before it starts.
+> **Warning:** Each case × trial is a billed model run. The command prints the run count before it starts.

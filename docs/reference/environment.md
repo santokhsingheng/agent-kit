@@ -40,5 +40,4 @@
 | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | `setup_tracing(exporter="otlp")` and harness telemetry |
 | `OTEL_METRICS_EXPORTER`, `OTEL_LOGS_EXPORTER` | Harness telemetry |
 
-!!! tip
-    Keep secrets out of `AgentConfig.extra_env` and out of committed `.env` files. Use your provider's credential chain or your platform's secret store.
+> **Tip:** Keep secrets out of `AgentConfig.extra_env` and out of committed `.env` files. Use your provider's credential chain or your platform's secret store.

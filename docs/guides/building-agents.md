@@ -137,8 +137,9 @@ AgentSpec(
 )
 ```
 
-!!! warning "Not yet verified"
-    Delegation goes through one of the harness's built-in tools, which must also be in `builtin_tools` and `allowed_builtin`. Check the tool name against the [Agent SDK subagents docs](https://code.claude.com/docs/en/agent-sdk) for your SDK version before you rely on subagents.
+> **Not yet verified**
+>
+> Delegation goes through one of the harness's built-in tools, which must also be in `builtin_tools` and `allowed_builtin`. Check the tool name against the [Agent SDK subagents docs](https://code.claude.com/docs/en/agent-sdk) for your SDK version before you rely on subagents.
 
 ## Escape hatch
 

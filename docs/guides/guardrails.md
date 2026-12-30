@@ -37,8 +37,9 @@ spec = AgentSpec(
 )
 ```
 
-!!! warning "Defence in depth, not a sandbox"
-    Pattern matching on tool inputs catches the obvious cases. A determined shell command can still get around it, for example by building a path at runtime. If an agent has `Bash`, also run it with OS-level isolation (a container, or the SDK's `sandbox` option) and least-privilege credentials.
+> **Defence in depth, not a sandbox**
+>
+> Pattern matching on tool inputs catches the obvious cases. A determined shell command can still get around it, for example by building a path at runtime. If an agent has `Bash`, also run it with OS-level isolation (a container, or the SDK's `sandbox` option) and least-privilege credentials.
 
 ## Blocking tools
 
@@ -70,8 +71,9 @@ spec = AgentSpec(..., hooks=[{"PreToolUse": [HookMatcher(matcher="mcp__db__.*", 
 
 Hooks run in this order: the guardrail, then `spec.hooks`, then context injection, then tracing.
 
-!!! tip "Test hooks offline"
-    `ScriptedRunner` fires your real hooks, and `agent_kit.testing.run_hooks()` calls them directly. See [Testing hooks](testing.md#testing-hooks).
+> **Test hooks offline**
+>
+> `ScriptedRunner` fires your real hooks, and `agent_kit.testing.run_hooks()` calls them directly. See [Testing hooks](testing.md#testing-hooks).
 
 ## Data rules
 

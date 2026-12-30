@@ -15,7 +15,7 @@ flowchart LR
         A["# Role"] --> B["# Rules"] --> C["# Domain knowledge"]
     end
     subgraph turn["Per turn"]
-        D["&lt;current_date&gt;"] --> E["&lt;relevant_memories&gt;"] --> F["User message"]
+        D["current_date section"] --> E["relevant_memories section"] --> F["User message"]
     end
     cached --> turn
 ```

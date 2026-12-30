@@ -2,25 +2,10 @@
 
 This section takes you from nothing to a working, tested agent.
 
-<div class="grid cards" markdown>
-
--   **1. Installation**
-
-    ---
-
-    Install the package, sign in to a provider, and check the setup.
-
-    [:octicons-arrow-right-24: Installation](installation.md)
-
--   **2. Your first agent**
-
-    ---
-
-    Scaffold an agent, add a real tool, test it offline, then run it and evaluate it against the model.
-
-    [:octicons-arrow-right-24: Your first agent](first-agent.md)
-
-</div>
+| Step | Covers |
+|---|---|
+| [1. Installation](installation.md) | Install the package, sign in to a provider, and check the setup. |
+| [2. Your first agent](first-agent.md) | Scaffold an agent, add a real tool, test it offline, then run it and evaluate it against the model. |
 
 ## What you need
 

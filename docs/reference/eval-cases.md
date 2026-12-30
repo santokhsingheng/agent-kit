@@ -47,5 +47,6 @@ Each case also gets a `no_error` grader automatically.
 {"id": "summary-quality", "tags": ["judge"], "prompt": "Account ACME-001: invoices page shows another company's invoices!", "expect": {"output": {"priority": "p1"}, "judge": "The summary flags a cross-customer data exposure."}}
 ```
 
-!!! danger "Synthetic data only"
-    Never put customer data, PII or production records in eval cases. Write synthetic cases with the same *shape* as real traffic.
+> **Synthetic data only**
+>
+> Never put customer data, PII or production records in eval cases. Write synthetic cases with the same *shape* as real traffic.

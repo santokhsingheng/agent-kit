@@ -35,8 +35,9 @@ The input schema can be:
 | `json_result(data)` | pretty-printed JSON | Records, lists, API responses |
 | `error_result(message)` | a text block with `is_error: True` | Failures Claude should see and recover from |
 
-!!! tip "Write errors for the model"
-    An error message is an instruction to the model. *"No account 'X'. Ask the user for a valid ID"* leads to a better next step than *"KeyError"*.
+> **Write errors for the model**
+>
+> An error message is an instruction to the model. *"No account 'X'. Ask the user for a valid ID"* leads to a better next step than *"KeyError"*.
 
 ## Naming and approval
 

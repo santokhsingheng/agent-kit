@@ -49,8 +49,9 @@ async def list_changes(args):
 release_notes_tools = Toolset("release_notes", [list_changes])
 ```
 
-!!! tip "Return errors, don't raise them"
-    `error_result()` sends the failure back to Claude as a tool error it can read and recover from, for example by asking the user for a valid tag. An exception would end the turn instead.
+> **Return errors, don't raise them**
+>
+> `error_result()` sends the failure back to Claude as a tool error it can read and recover from, for example by asking the user for a valid tag. An exception would end the turn instead.
 
 ## 3. Write the instructions
 
@@ -143,8 +144,9 @@ release_notes [release-notes @ claude-opus-5-6]: 6/6 passed (100%), mean score 1
 Report: eval-reports/release_notes-20261230-141502.md
 ```
 
-!!! warning "Evals cost money"
-    Each case is a billed model run, multiplied by `--trials`. Run evals when prompts, tools or models change, and on a nightly schedule, not on every commit.
+> **Evals cost money**
+>
+> Each case is a billed model run, multiplied by `--trials`. Run evals when prompts, tools or models change, and on a nightly schedule, not on every commit.
 
 ## Next steps
 

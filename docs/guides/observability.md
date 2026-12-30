@@ -76,8 +76,7 @@ AgentSpec(..., record_content_in_traces=True)
 
 This adds `agent_kit.prompt`, `agent_kit.output`, `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result`, each capped at 4,000 characters.
 
-!!! danger
-    Never turn content capture on where real customer data flows.
+> **Important:** Never turn content capture on where real customer data flows.
 
 ## Logs that join traces
 

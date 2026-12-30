@@ -6,16 +6,6 @@
 .md-typeset h1 { font-weight: 700; letter-spacing: -0.02em; }
 .md-typeset h2 { font-weight: 650; letter-spacing: -0.01em; }
 
-/* Hero */
-.ak-hero { padding: 1.2rem 0 0.4rem; }
-.ak-hero h1 { font-size: 2.4rem; margin-bottom: 0.4rem; }
-.ak-hero .ak-tagline { font-size: 1.15rem; color: var(--md-default-fg-color--light); max-width: 42rem; margin-top: 0; }
-.ak-hero .md-button { margin: 0.4rem 0.4rem 0 0; }
-
-/* Cards */
-.md-typeset .grid.cards > ul > li { border-radius: 0.6rem; transition: border-color 120ms, box-shadow 120ms; }
-.md-typeset .grid.cards > ul > li:hover { border-color: var(--md-accent-fg-color); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-
 /* Tables */
 .md-typeset table:not([class]) { font-size: 0.72rem; border-radius: 0.4rem; }
 .md-typeset table:not([class]) th { white-space: nowrap; }

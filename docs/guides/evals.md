@@ -10,7 +10,7 @@ flowchart LR
     agent["Agent"] --> suite
     suite -- "case × trial<br/>(concurrent)" --> run["agent.run(prompt)"]
     run --> graders["Graders"]
-    graders --> report["EvalReport<br/><small>pass rate · score · cost · latency</small>"]
+    graders --> report["EvalReport<br/>pass rate · score · cost · latency"]
     report --> md["report.md"]
     report --> json["report.json"]
     report --> gate{{"--min-pass-rate"}}
